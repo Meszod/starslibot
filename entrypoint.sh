@@ -27,4 +27,11 @@ if [ ! -f "$FLAG_FILE" ]; then
     || echo "OGOHLANTIRISH: mysql.sql import bo'lmadi (ehtimol jadvallar allaqachon bor)."
 fi
 
+# Apache ishga tushishidan oldin faqat mpm_prefork qolishini
+# majburan ta'minlaymiz (Railway runtime muhitida modul holati
+# ba'zan tiklanib qoladi, shuning uchun buni shu yerda ham qaytaramiz)
+a2dismod mpm_event mpm_worker 2>/dev/null || true
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* 2>/dev/null || true
+a2enmod mpm_prefork 2>/dev/null || true
+
 exec apache2-foreground
