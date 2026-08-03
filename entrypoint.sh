@@ -10,7 +10,7 @@ DB_NAME="${MYSQLDATABASE:-railway}"
 
 echo "MySQL kutilmoqda: $DB_HOST:$DB_PORT ..."
 for i in $(seq 1 30); do
-  if mysqladmin ping -h"$DB_HOST" -P"$DB_PORT" -u"$DB_USER" -p"$DB_PASS" --silent 2>/dev/null; then
+  if mysqladmin ping -h"$DB_HOST" -P"$DB_PORT" -u"$DB_USER" -p"$DB_PASS" --ssl-mode=DISABLED --silent 2>/dev/null; then
     echo "MySQL tayyor."
     break
   fi
@@ -21,7 +21,7 @@ done
 FLAG_FILE="/var/www/html/.schema_imported"
 if [ ! -f "$FLAG_FILE" ]; then
   echo "mysql.sql import qilinmoqda..."
-  mysql -h"$DB_HOST" -P"$DB_PORT" -u"$DB_USER" -p"$DB_PASS" "$DB_NAME" < /var/www/html/mysql.sql \
+  mysql -h"$DB_HOST" -P"$DB_PORT" -u"$DB_USER" -p"$DB_PASS" --ssl-mode=DISABLED "$DB_NAME" < /var/www/html/mysql.sql \
     && touch "$FLAG_FILE" \
     && echo "Sxema import qilindi." \
     || echo "OGOHLANTIRISH: mysql.sql import bo'lmadi (ehtimol jadvallar allaqachon bor)."
