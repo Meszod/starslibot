@@ -6,8 +6,16 @@ RUN apt-get update && apt-get install -y default-mysql-client \
 RUN docker-php-ext-install mysqli \
     && a2enmod rewrite
 
+# Railway konteynerlarida ba'zan mpm_event/mpm_worker ham yoqilib qolib,
+# mpm_prefork bilan to'qnashadi ("More than one MPM loaded"). Faqat
+# prefork qoladigan qilib majburan tozalaymiz.
+RUN a2dismod mpm_event mpm_worker 2>/dev/null || true \
+    && rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.* \
+    && a2enmod mpm_prefork
+
 # Apache ni PORT o'zgaruvchisiga moslash (Railway $PORT beradi)
-RUN sed -i 's/80/${PORT}/g' /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf
+RUN sed -i 's/Listen 80/Listen ${PORT}/' /etc/apache2/ports.conf \
+    && sed -i 's/:80>/:${PORT}>/' /etc/apache2/sites-available/000-default.conf
 ENV PORT=8080
 
 COPY . /var/www/html/
