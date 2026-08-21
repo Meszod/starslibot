@@ -41,9 +41,15 @@ echo file_exists(__DIR__.'/admin/kanal.txt') ? file_get_contents(__DIR__.'/admin
 echo "\n\n--- admin/kstatus.txt mazmuni ---\n";
 echo file_exists(__DIR__.'/admin/kstatus.txt') ? file_get_contents(__DIR__.'/admin/kstatus.txt') : "topilmadi";
 
-echo "\n\n--- getChatMember test (@starsli_channel, devid 8517530604) ---\n";
-$res1 = @file_get_contents("https://api.telegram.org/bot{$token}/getChatMember?chat_id=@starsli_channel&user_id=8517530604");
-echo $res1 ?: "So'rov muvaffaqiyatsiz\n";
+echo "\n\n--- getChatMember test (@starsli_channel, devid 8517530604) - CURL orqali ---\n";
+$ch = curl_init("https://api.telegram.org/bot{$token}/getChatMember?chat_id=@starsli_channel&user_id=8517530604");
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+$res1 = curl_exec($ch);
+$code1 = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+curl_close($ch);
+echo "HTTP kod: $code1\n";
+echo $res1 ?: "bo'sh javob\n";
+
 
 echo "\n\n--- getChat test (@starsli_channel) - botning kanalga kirish huquqi ---\n";
 $res2 = @file_get_contents("https://api.telegram.org/bot{$token}/getChat?chat_id=@starsli_channel");
