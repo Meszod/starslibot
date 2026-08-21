@@ -3,7 +3,7 @@
 // https://SIZNING-RAILWAY-DOMENINGIZ/set_webhook.php
 // Webhookni o'rnatgach, xavfsizlik uchun bu faylni serverdan o'chirib tashlang.
 
-$token = "8015440635:AAF9OUx5rsacAy5KYBo1uChm_B2fYNKIKg8";
+$token = "8015440635:AAHiaFAh592G8-F6oKXHT3wpfxTq7B025l8";
 $domain = (isset($_SERVER['HTTPS']) ? "https://" : "http://") . $_SERVER['HTTP_HOST'];
 $webhookUrl = $domain . "/stazgo.php";
 
