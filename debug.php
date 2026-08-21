@@ -1,0 +1,32 @@
+<?php
+header('Content-Type: text/plain; charset=utf-8');
+
+$DB_SERVER = getenv("MYSQLHOST") ?: "localhost";
+$DB_USERNAME = getenv("MYSQLUSER") ?: "root";
+$DB_PASSWORD = getenv("MYSQLPASSWORD") ?: "";
+$DB_NAME = getenv("MYSQLDATABASE") ?: "railway";
+$DB_PORT = getenv("MYSQLPORT") ?: 3306;
+
+echo "PHP versiya: " . phpversion() . "\n";
+echo "DB_SERVER: $DB_SERVER\n";
+echo "DB_USERNAME: $DB_USERNAME\n";
+echo "DB_NAME: $DB_NAME\n";
+echo "DB_PORT: $DB_PORT\n\n";
+
+$connect = @mysqli_connect($DB_SERVER, $DB_USERNAME, $DB_PASSWORD, $DB_NAME, $DB_PORT);
+
+if (!$connect) {
+    echo "DB ULANISH XATOSI: " . mysqli_connect_error() . "\n";
+} else {
+    echo "DB ULANDI - OK\n";
+}
+
+echo "\n--- bug_log.txt oxirgi 50 qatori ---\n";
+$logFile = __DIR__ . '/bug_log.txt';
+if (file_exists($logFile)) {
+    $lines = file($logFile);
+    $last = array_slice($lines, -50);
+    echo implode('', $last);
+} else {
+    echo "bug_log.txt topilmadi (hali xato yozilmagan)\n";
+}
