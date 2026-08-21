@@ -1810,6 +1810,23 @@ if ($step == "tekshiraqam" and isset($text)) {
 }
 // ========== NOMER OLISH HANDLER TUGADI ==========
 
+if ($text == "/test") {
+    bot('sendMessage', [
+        'chat_id' => $cid,
+        'text' => "<b><tg-emoji emoji-id='5839394435644788150'>⭐️</tg-emoji> Premium emoji tugma</b>",
+        'parse_mode' => "html",
+        'reply_markup' => json_encode([
+            'inline_keyboard' => [
+                [['text' => "Oddiy", 'callback_data' => "a", "icon_custom_emoji_id" => "5278555402814917165"]],
+                [['text' => "Ko'k", 'callback_data' => "a", "style" => "primary", "icon_custom_emoji_id" => "5260244316554562171"]],
+                [['text' => "Qizil", 'callback_data' => "a", "style" => "danger", "icon_custom_emoji_id" => "5278525655871424505"]],
+                [['text' => "Yashil", 'callback_data' => "a", "style" => "success", "icon_custom_emoji_id" => "5281024210146201465"]],
+            ]
+        ])
+    ]);
+    exit();
+}
+
 
 
 if ($text == "/start") {
@@ -1819,6 +1836,7 @@ if ($text == "/start") {
         exit();
     }
 }
+
 
 if ($data == "start") {
     delete();
