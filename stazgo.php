@@ -4,7 +4,7 @@ ob_start();
  
 date_Default_timezone_set('Asia/Tashkent');
 
-define('Umidjon', "8015440635:AAF9OUx5rsacAy5KYBo1uChm_B2fYNKIKg8");
+define('Muhammad', "8015440635:AAHiaFAh592G8-F6oKXHT3wpfxTq7B025l8");
 
 $bot = bot('getMe', ['bot'])->result->username;
 $idbot = bot('getMe', ['bot'])->result->id;
