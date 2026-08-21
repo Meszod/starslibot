@@ -910,7 +910,7 @@ function space($number) {
 
 function joinchat($id) {
     global $mid, $kanalstatus;
-    $array = array("inline_keyboard");
+    $array = ['inline_keyboard' => []];
     $kanallar = file_get_contents("admin/kanal.txt");
     if ($kanallar == null or $kanalstatus == 'off') {
         return true;
@@ -984,36 +984,37 @@ $update = json_decode(file_get_contents('php://input'));
 if ($update->message) {
     $message = $update->message;
     $type = $message->chat->type;
-    $text = $message->text;
+    $text = $message->text ?? '';
     $cid = $message->chat->id;
     $uid = $message->from->id;
     $mid = $message->message_id;
-    $username = $message->from->username;
-    $firstname = $message->from->first_name;
+    $username = $message->from->username ?? null;
+    $firstname = $message->from->first_name ?? '';
     $name = str_replace(['<', '>'], [null, null], $firstname);
-    $title = $message->chat->title;
-    $repid = $message->reply_to_message->from->id;
-    $repmid = $message->reply_to_message->message_id;
-    $repuser = $message->reply_to_message->from->username;
-    $repname = $message->reply_to_message->from->first_name;
-    $replastname = $message->reply_to_message->from->last_name;
-    $reply = $message->reply_to_message;
-    $left = $message->left_chat_member;
-    $new = $message->new_chat_member;
-    $leftid = $message->left_chat_member->id;
-    $newid = $message->new_chat_member->id;
-    $newname = $message->new_chat_member->first_name;
-    $photo = $message->photo;
-    $pid = $photo[count($photo)-1]->file_id;
-    $document = $message->document;
-    $doc = $document->file_id;
-    $successful_payment = $message->successful_payment;
-    $contact = $message->contact;
-    $contact_id = $contact->user_id;
-    $contact_user = $contact->username;
-    $contact_name = $contact->first_name;
-    $phone = $contact->phone_number;
+    $title = $message->chat->title ?? null;
+    $reply = $message->reply_to_message ?? null;
+    $repid = $reply->from->id ?? null;
+    $repmid = $reply->message_id ?? null;
+    $repuser = $reply->from->username ?? null;
+    $repname = $reply->from->first_name ?? null;
+    $replastname = $reply->from->last_name ?? null;
+    $left = $message->left_chat_member ?? null;
+    $new = $message->new_chat_member ?? null;
+    $leftid = $left->id ?? null;
+    $newid = $new->id ?? null;
+    $newname = $new->first_name ?? null;
+    $photo = $message->photo ?? null;
+    $pid = $photo ? $photo[count($photo)-1]->file_id : null;
+    $document = $message->document ?? null;
+    $doc = $document->file_id ?? null;
+    $successful_payment = $message->successful_payment ?? null;
+    $contact = $message->contact ?? null;
+    $contact_id = $contact->user_id ?? null;
+    $contact_user = $contact->username ?? null;
+    $contact_name = $contact->first_name ?? null;
+    $phone = $contact->phone_number ?? null;
 }
+
 
 if ($update->callback_query) {
     $data = $update->callback_query->data;
@@ -1041,6 +1042,11 @@ if ($del) {
     $botdel = $del->new_chat_member;
     $botdelid = $del->from->id;
     $userstatus = $botdel->status;
+}
+
+if (!isset($cid)) {
+    // message/callback_query/pre_checkout_query bo'lmagan yangilanish turi (masalan channel_post, my_chat_member) - e'tiborsiz qoldiramiz
+    exit();
 }
 
 mysqli_query($connect, " CREATE TABLE IF NOT EXISTS `users`(
