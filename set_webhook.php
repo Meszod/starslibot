@@ -4,7 +4,7 @@
 // Webhookni o'rnatgach, xavfsizlik uchun bu faylni serverdan o'chirib tashlang.
 
 $token = "8015440635:AAHiaFAh592G8-F6oKXHT3wpfxTq7B025l8";
-$domain = (isset($_SERVER['HTTPS']) ? "https://" : "http://") . $_SERVER['HTTP_HOST'];
+$domain = "https://" . $_SERVER['HTTP_HOST'];
 $webhookUrl = $domain . "/stazgo.php";
 
 $url = "https://api.telegram.org/bot{$token}/setWebhook?url=" . urlencode($webhookUrl);
