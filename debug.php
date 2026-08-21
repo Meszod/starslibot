@@ -30,3 +30,8 @@ if (file_exists($logFile)) {
 } else {
     echo "bug_log.txt topilmadi (hali xato yozilmagan)\n";
 }
+
+echo "\n--- Telegram getWebhookInfo ---\n";
+$token = "8015440635:AAHiaFAh592G8-F6oKXHT3wpfxTq7B025l8";
+$info = @file_get_contents("https://api.telegram.org/bot{$token}/getWebhookInfo");
+echo $info ?: "So'rov muvaffaqiyatsiz\n";
