@@ -628,7 +628,7 @@ function determine($a,$b){
 }
 
 function bot($method, $datas = []) {
-    $url = "https://api.telegram.org/bot".Umidjon."/".$method;
+    $url = "https://api.telegram.org/bot".Muhammad."/".$method;
     $ch = curl_init();
     curl_setopt($ch, CURLOPT_URL, $url);
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -797,7 +797,7 @@ function reaction($reaction) {
 }
 
 function is_admin($chat) {
-    $url = "https://api.telegram.org/bot".Umidjon."/getChatAdministrators?chat_id=".$chat;
+    $url = "https://api.telegram.org/bot".Muhammad."/getChatAdministrators?chat_id=".$chat;
     $result = file_get_contents($url);
     $result = json_decode($result);
     return $result->ok;
@@ -884,7 +884,7 @@ function referalid($hi){
 }
 
 function bormi($channelUsername, $userId) {
-    $url = "https://api.telegram.org/bot" . Umidjon . "/getChatMember";
+    $url = "https://api.telegram.org/bot" . Muhammad . "/getChatMember";
     $params = [
         'chat_id' => "@$channelUsername",
         'user_id' => $userId
